@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "600", "700"] });
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 export const revalidate = 60;
 
@@ -156,7 +154,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             return (
               <div key={vid.id || idx} className="space-y-3">
                 {vid.title && (
-                  <p className={`text-sm font-medium tracking-wider text-black/70 ${playfair.className}`}>{vid.title}</p>
+                  <p className="font-serif text-sm font-medium tracking-wider text-black/70">{vid.title}</p>
                 )}
                 {/* Vertical: fixed height container, horizontal: padding-bottom ratio trick */}
                 {isPortrait ? (
@@ -221,14 +219,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           {project.description.split("\n").filter((l: string) => l.trim() !== "").map((line: string, idx: number) => {
             if (line.startsWith("## ")) {
               return (
-                <h3 key={idx} className={`text-base md:text-lg font-semibold tracking-wider text-black mt-6 ${playfair.className}`}>
+                <h3 key={idx} className="font-serif text-base md:text-lg font-semibold tracking-wider text-black mt-6">
                   {line.replace("## ", "")}
                 </h3>
               );
             }
             if (line.startsWith("# ")) {
               return (
-                <h2 key={idx} className={`text-xl md:text-2xl font-bold tracking-wide text-black mt-8 ${playfair.className}`}>
+                <h2 key={idx} className="font-serif text-xl md:text-2xl font-bold tracking-wide text-black mt-8">
                   {line.replace("# ", "")}
                 </h2>
               );
@@ -244,20 +242,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
       {/* Gallery */}
       {gallery && gallery.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in-up animation-delay-400">
-          {gallery.map((img, idx) => (
-            <div key={idx} className="relative aspect-[4/3] w-full overflow-hidden bg-black/5">
-              <Image
-                src={img.image_url}
-                alt={`${project.title} — image ${idx + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                quality={80}
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
+        <GalleryLightbox images={gallery} projectTitle={project.title} />
       )}
 
       {/* Next/Prev Navigation */}

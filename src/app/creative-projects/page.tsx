@@ -1,9 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const revalidate = 60;
 
@@ -15,7 +12,7 @@ export const metadata = {
 export default async function CreativeProjectsPage() {
   const { data: projects } = await supabase
     .from("projects")
-    .select("id, title, cover_image_url, cover_position")
+    .select("id, title, cover_image_url, cover_position, year, role")
     .eq("category", "creative")
     .eq("is_published", true)
     .order("display_order", { ascending: true })
@@ -28,7 +25,7 @@ export default async function CreativeProjectsPage() {
       <div className="mb-10 md:mb-16 animate-fade-in-up flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-black/10 pb-8 md:pb-10">
         <div>
           <p className="text-xs tracking-[0.4em] text-gray-500 uppercase mb-2 md:mb-3">Selected Work</p>
-          <h1 className={`text-4xl md:text-7xl font-bold leading-none text-black ${playfair.className}`}>Creative</h1>
+          <h1 className="font-serif text-4xl md:text-7xl font-bold leading-none text-black">Creative</h1>
         </div>
         {projects && projects.length > 0 && (
           <p className="text-gray-500 text-xs tracking-widest uppercase">{projects.length} {projects.length === 1 ? "project" : "projects"}</p>
@@ -62,10 +59,15 @@ export default async function CreativeProjectsPage() {
                   </div>
                 )}
               </div>
-              <div className="flex justify-center text-center mt-2">
-                <h2 className={`text-sm md:text-base font-semibold tracking-widest text-black group-hover:opacity-60 transition-opacity duration-300 ${playfair.className}`}>
+              <div className="flex flex-col items-center text-center mt-2 gap-1">
+                <h2 className="font-serif text-sm md:text-base font-semibold tracking-widest text-black group-hover:opacity-60 transition-opacity duration-300">
                   {project.title}
                 </h2>
+                {(project.role || project.year) && (
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {[project.role, project.year].filter(Boolean).join(" · ")}
+                  </p>
+                )}
               </div>
             </Link>
           ))}

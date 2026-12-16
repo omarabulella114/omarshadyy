@@ -6,9 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { InstagramIcon, VimeoIcon } from "@/components/Icons";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
 const navLinks = [
   { title: "Home", href: "/" },
@@ -43,7 +40,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className={`font-bold italic tracking-wide z-50 relative transition-all duration-300 ${playfair.className} ${
+          className={`font-serif font-bold italic tracking-wide z-50 relative transition-all duration-300 ${
             scrolled && pathname !== "/" ? "text-base sm:text-lg" : "text-lg sm:text-2xl"
           } ${
             pathname === "/" ? "[color:rgba(255,255,255,0.8)] hover:[color:rgba(255,255,255,1)]" : "[color:#050505] hover:opacity-70"
@@ -91,7 +88,7 @@ export default function Navbar() {
             >
               {/* Top bar */}
               <div className="flex items-center justify-between px-10 py-8 border-b border-black/10">
-                <span className={`text-xs tracking-[0.4em] text-black/30 uppercase ${playfair.className}`}>Menu</span>
+                <span className="font-serif text-xs tracking-[0.4em] text-black/30 uppercase">Menu</span>
                 <button
                   onClick={toggleMenu}
                   className="text-black/40 hover:text-black transition-colors"
@@ -120,7 +117,7 @@ export default function Navbar() {
                         >
                           <div className="flex items-center gap-4">
                             <span className="text-[10px] text-black/20 tabular-nums w-5">{String(i + 1).padStart(2, "0")}</span>
-                            <span className={`text-2xl font-bold ${playfair.className}`}>{link.title}</span>
+                            <span className="font-serif text-2xl font-bold">{link.title}</span>
                           </div>
                           {isActive && <span className="w-2 h-2 rounded-full bg-black" />}
                         </Link>

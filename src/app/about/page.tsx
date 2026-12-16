@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const revalidate = 300;
 
@@ -41,7 +38,7 @@ export default async function AboutPage() {
 
           <p className="text-xs tracking-[0.4em] text-gray-500 uppercase mb-4 md:mb-6">{subtitle}</p>
 
-          <h1 className={`text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 md:mb-10 text-black whitespace-pre-line ${playfair.className}`}>
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 md:mb-10 text-black whitespace-pre-line">
             {title}
           </h1>
 

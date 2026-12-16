@@ -11,6 +11,7 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
 html {

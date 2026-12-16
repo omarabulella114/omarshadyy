@@ -3,9 +3,6 @@ import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { InstagramIcon } from "@/components/Icons";
 import { Mail } from "lucide-react";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const revalidate = 60;
 
@@ -27,9 +24,10 @@ export default async function Home() {
               src={heroUrl}
               alt="Omar Shady – Director & Photographer"
               fill
+              sizes="100vw"
               className="object-cover object-center"
               priority
-              quality={100}
+              quality={85}
             />
           </div>
         )}

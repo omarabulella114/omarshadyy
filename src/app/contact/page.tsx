@@ -1,8 +1,5 @@
 import { InstagramIcon, VimeoIcon } from "@/components/Icons";
-import { Playfair_Display } from "next/font/google";
 import { Mail } from "lucide-react";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const revalidate = 3600;
 
@@ -18,7 +15,7 @@ export default function ContactPage() {
       {/* Header */}
       <div className="mb-12 md:mb-20 animate-fade-in-up">
         <p className="text-xs tracking-[0.4em] text-gray-500 uppercase mb-3 md:mb-4">Get in Touch</p>
-        <h1 className={`text-4xl md:text-7xl font-bold leading-tight text-black ${playfair.className}`}>
+        <h1 className="font-serif text-4xl md:text-7xl font-bold leading-tight text-black">
           Let's Work<br />Together
         </h1>
       </div>
