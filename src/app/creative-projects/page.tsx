@@ -78,6 +78,17 @@ export default async function CreativeProjectsPage() {
           <p className="text-gray-400 text-xs mt-2">Check back soon.</p>
         </div>
       )}
+
+      {/* Bottom Cross-Navigation */}
+      <div className="mt-20 md:mt-24 pt-8 border-t border-black/10 flex justify-end">
+        <Link
+          href="/films"
+          className="group inline-flex items-center gap-3 uppercase tracking-[0.3em] text-xs md:text-sm font-light text-gray-500 hover:text-black transition-colors duration-300"
+        >
+          <span>Explore Films</span>
+          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </Link>
+      </div>
     </div>
   );
 }
